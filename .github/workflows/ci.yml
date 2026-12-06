@@ -206,7 +206,11 @@ jobs:
 
   e2e:
     name: e2e
-    runs-on: ubuntu-latest
+    # Pinned rather than ubuntu-latest: Playwright only installs Chromium and its
+    # system dependencies on OS releases it supports, so a runner image roll-over
+    # can break this job without any change here. Move this forward together
+    # with a @playwright/test bump that supports the newer image.
+    runs-on: ubuntu-24.04
     # The suite is a handful of Playwright tests against a single Chromium and
     # finishes in seconds once the browser is cached. This ceiling exists to fail
     # fast if the browser download or the dev server ever hangs, rather than to
