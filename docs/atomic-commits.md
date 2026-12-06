@@ -74,8 +74,14 @@ pnpm test:e2e
 pnpm build
 ```
 
-`pnpm test:e2e` needs a Chromium install once per machine; the Local Development
-section of `README.md` has the command.
+`pnpm test:e2e` needs a Chromium install once per machine:
+
+```bash
+pnpm exec playwright install --with-deps chromium
+```
+
+This is the single list of local gate commands; `README.md` points here. Each command
+runs a `package.json` script, so update this list when a gate script changes.
 
 ## Hook Failure Playbook
 
