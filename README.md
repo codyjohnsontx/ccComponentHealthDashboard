@@ -377,16 +377,9 @@ Start the app:
 pnpm dev
 ```
 
-Quality checks:
-
-```bash
-pnpm run check:types
-pnpm lint
-pnpm test
-pnpm exec playwright install --with-deps chromium  # once per machine
-pnpm test:e2e
-pnpm build
-```
+Quality checks: the local gate commands, including the one-time Chromium install for
+`pnpm test:e2e`, are listed under Manual commands in
+[`docs/atomic-commits.md`](docs/atomic-commits.md).
 
 ## Project Structure
 

@@ -64,6 +64,14 @@ Local hooks run automatically:
 
 Manual commands:
 
+One-time setup per machine, before the first `pnpm test:e2e`:
+
+```bash
+pnpm exec playwright install --with-deps chromium
+```
+
+Gate commands:
+
 ```bash
 pnpm run guard:staged
 pnpm run guard:tracked
@@ -74,8 +82,9 @@ pnpm test:e2e
 pnpm build
 ```
 
-`pnpm test:e2e` needs a Chromium install once per machine; the Local Development
-section of `README.md` has the command.
+This is the single list of local gate commands; `README.md` points here. Each gate
+command runs a `package.json` script, so update this list when a gate script changes.
+The Chromium install is a separate prerequisite, not a gate script.
 
 ## Hook Failure Playbook
 
